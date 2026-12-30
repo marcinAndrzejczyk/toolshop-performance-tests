@@ -1,0 +1,5 @@
+results/
+node_modules/
+.idea/
+.vscode/*
+!.vscode/extensions.json

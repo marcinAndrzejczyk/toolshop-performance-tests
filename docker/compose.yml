@@ -1,0 +1,35 @@
+name: toolshop-perf
+
+services:
+  laravel-api:
+    image: testsmith/practice-software-testing-sprint5-api
+    environment:
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: "1"
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      host: localhost
+    volumes:
+      - laravel-app-code:/var/www
+    depends_on:
+      - mariadb
+
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8091:80"
+    volumes:
+      - laravel-app-code:/var/www:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - laravel-api
+
+  mariadb:
+    image: yobasystems/alpine-mariadb:10.6.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: user
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: toolshop
+
+volumes:
+  laravel-app-code:
